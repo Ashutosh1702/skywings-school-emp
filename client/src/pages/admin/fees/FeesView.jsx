@@ -227,7 +227,7 @@ const FeesView = () => {
             </div>
 
             {/* Installments Table */}
-            <div className="border border-slate-200 rounded-lg overflow-hidden">
+            <div className="border border-slate-200 rounded-lg overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead className="bg-slate-100 text-slate-600 text-xs uppercase font-semibold">
                   <tr>

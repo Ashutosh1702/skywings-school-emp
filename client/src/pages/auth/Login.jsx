@@ -66,7 +66,7 @@ const Login = () => {
   return (
     <div className="min-h-screen bg-slate-900 flex flex-col justify-center items-center p-4">
       {/* Container */}
-      <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-800 p-8">
+      <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl border border-slate-800 p-5 sm:p-8">
         {/* Brand */}
         <div className="text-center mb-8">
           <div className="inline-flex w-14 h-14 rounded-2xl bg-blue-600 items-center justify-center text-white font-black text-2xl shadow-lg mb-3">
@@ -114,7 +114,7 @@ const Login = () => {
           <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider text-center mb-3">
             Quick Persona Login
           </p>
-          <div className="grid grid-cols-3 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <button
               type="button"
               onClick={() =>

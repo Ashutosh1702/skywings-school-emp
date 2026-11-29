@@ -85,15 +85,12 @@ const PrincipalCMS = () => {
           </h2>
           <p className="text-xs text-slate-400 mt-1">
             Manage the Principal's portrait, credentials, and full welcome
-            address that features on the public homepage and dedicated desk page.
+            address that features on the public homepage and dedicated desk
+            page.
           </p>
         </div>
 
-        <Button
-          onClick={handleSubmit}
-          isLoading={saving}
-          className="shrink-0"
-        >
+        <Button onClick={handleSubmit} isLoading={saving} className="shrink-0">
           💾 Save Principal Profile
         </Button>
       </div>
@@ -197,12 +194,7 @@ const PrincipalCMS = () => {
 
         {/* Save Button */}
         <div className="flex justify-end pt-2">
-          <Button
-            type="submit"
-            isLoading={saving}
-            size="lg"
-            className="px-8"
-          >
+          <Button type="submit" isLoading={saving} size="lg" className="px-8">
             Save Principal Profile & Message
           </Button>
         </div>
@@ -212,4 +204,3 @@ const PrincipalCMS = () => {
 };
 
 export default PrincipalCMS;
-

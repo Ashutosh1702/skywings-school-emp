@@ -147,12 +147,12 @@ const ExamsView = () => {
   return (
     <div className="space-y-6">
       {/* Action Header */}
-      <div className="flex items-center justify-between bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs">
         <div>
           <h3 className="font-bold text-slate-800 text-lg">Examinations & Grade Publishing</h3>
           <p className="text-xs text-slate-500">Manage test schedules, enter marks, and generate report cards</p>
         </div>
-        <Button onClick={() => setIsExamModalOpen(true)}>+ Schedule New Exam</Button>
+        <Button className="w-full sm:w-auto" onClick={() => setIsExamModalOpen(true)}>+ Schedule New Exam</Button>
       </div>
 
       {loading ? (
@@ -222,7 +222,7 @@ const ExamsView = () => {
             required
           />
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
                 Exam Type *
@@ -258,7 +258,7 @@ const ExamsView = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Input
               label="Start Date *"
               type="date"
@@ -294,7 +294,7 @@ const ExamsView = () => {
         maxWidth="max-w-2xl"
       >
         <form onSubmit={handleSubmitMarks} className="space-y-4">
-          <div className="max-h-80 overflow-y-auto border border-slate-200 rounded-lg">
+          <div className="max-h-80 overflow-auto border border-slate-200 rounded-lg">
             <table className="w-full text-left text-sm">
               <thead className="bg-slate-100 text-slate-600 text-xs uppercase font-semibold">
                 <tr>
@@ -360,7 +360,7 @@ const ExamsView = () => {
               </p>
             </div>
 
-            <div className="border border-slate-200 rounded-lg overflow-hidden">
+            <div className="border border-slate-200 rounded-lg overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead className="bg-slate-100 text-slate-600 uppercase font-semibold">
                   <tr>

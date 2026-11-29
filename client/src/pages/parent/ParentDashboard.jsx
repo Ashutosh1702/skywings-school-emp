@@ -30,7 +30,7 @@ const ParentDashboard = () => {
 
   return (
     <div className="space-y-6">
-      <div className="bg-purple-700 text-white rounded-xl p-6 shadow-xs flex justify-between items-center">
+      <div className="bg-purple-700 text-white rounded-xl p-4 sm:p-6 shadow-xs flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
         <div>
           <h2 className="text-xl font-bold">Welcome, {user?.name}</h2>
           <p className="text-purple-100 text-sm mt-1">Parent & Guardian Portal</p>

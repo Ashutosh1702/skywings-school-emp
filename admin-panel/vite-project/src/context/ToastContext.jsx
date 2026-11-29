@@ -31,8 +31,8 @@ export const ToastProvider = ({ children }) => {
               t.type === "success"
                 ? "bg-emerald-950 text-emerald-200 border-emerald-800"
                 : t.type === "error"
-                ? "bg-rose-950 text-rose-200 border-rose-800"
-                : "bg-blue-950 text-blue-200 border-blue-800"
+                  ? "bg-rose-950 text-rose-200 border-rose-800"
+                  : "bg-blue-950 text-blue-200 border-blue-800"
             }`}
           >
             <span>{t.message}</span>
@@ -53,4 +53,3 @@ export const useToast = () => {
 };
 
 export default ToastContext;
-

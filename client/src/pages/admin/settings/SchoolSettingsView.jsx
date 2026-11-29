@@ -153,8 +153,8 @@ const SchoolSettingsView = () => {
   return (
     <div className="space-y-6">
       {/* Top Navigation Tabs */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs">
+        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
           <button
             onClick={() => setTab('profile')}
             className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition ${
@@ -192,7 +192,7 @@ const SchoolSettingsView = () => {
         <LoadingSpinner label="Loading institutional settings..." />
       ) : tab === 'profile' ? (
         /* School Profile Form */
-        <div className="bg-white rounded-xl border border-slate-200/80 shadow-xs p-6">
+        <div className="bg-white rounded-xl border border-slate-200/80 shadow-xs p-4 sm:p-6">
           <div className="mb-6 pb-4 border-b">
             <h3 className="font-bold text-slate-900 text-lg">School Profile & Registration</h3>
             <p className="text-xs text-slate-500">Official institution details appearing on receipts and certificates</p>
@@ -258,7 +258,7 @@ const SchoolSettingsView = () => {
                     })
                   }
                 />
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
                   <Input
                     placeholder="City"
                     value={profile.address.city}
@@ -313,17 +313,17 @@ const SchoolSettingsView = () => {
       ) : tab === 'sessions' ? (
         /* Academic Sessions View */
         <div className="space-y-4">
-          <div className="flex justify-between items-center bg-white p-4 rounded-xl border border-slate-200/80">
+          <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 bg-white p-4 rounded-xl border border-slate-200/80">
             <div>
               <h4 className="font-bold text-slate-800 text-base">Academic Session Cycles</h4>
               <p className="text-xs text-slate-500">Manage school calendar cycles and active operational term</p>
             </div>
-            <Button size="sm" onClick={() => setIsSessionModalOpen(true)}>
+            <Button size="sm" className="w-full sm:w-auto" onClick={() => setIsSessionModalOpen(true)}>
               + Add Academic Session
             </Button>
           </div>
 
-          <div className="bg-white rounded-xl border border-slate-200/80 shadow-xs overflow-hidden">
+          <div className="bg-white rounded-xl border border-slate-200/80 shadow-xs overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead className="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider border-b">
                 <tr>
@@ -357,17 +357,17 @@ const SchoolSettingsView = () => {
       ) : (
         /* Curriculum Subjects View */
         <div className="space-y-4">
-          <div className="flex justify-between items-center bg-white p-4 rounded-xl border border-slate-200/80">
+          <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 bg-white p-4 rounded-xl border border-slate-200/80">
             <div>
               <h4 className="font-bold text-slate-800 text-base">Curriculum Subjects</h4>
               <p className="text-xs text-slate-500">Subjects taught across grade levels and exam papers</p>
             </div>
-            <Button size="sm" onClick={() => setIsSubjectModalOpen(true)}>
+            <Button size="sm" className="w-full sm:w-auto" onClick={() => setIsSubjectModalOpen(true)}>
               + Add Curriculum Subject
             </Button>
           </div>
 
-          <div className="bg-white rounded-xl border border-slate-200/80 shadow-xs overflow-hidden">
+          <div className="bg-white rounded-xl border border-slate-200/80 shadow-xs overflow-x-auto">
             <table className="w-full text-left text-sm">
               <thead className="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider border-b">
                 <tr>
@@ -412,7 +412,7 @@ const SchoolSettingsView = () => {
             onChange={(e) => setSessionForm({ ...sessionForm, name: e.target.value })}
             required
           />
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Input
               label="Session Start Date *"
               type="date"

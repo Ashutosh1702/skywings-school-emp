@@ -53,7 +53,7 @@ const BannersCMS = () => {
       badgeText: "CBSE Affiliated • Admissions Open",
       buttonText: "Apply For Admission",
       linkUrl: "/contact",
-      order: (banners.length + 1),
+      order: banners.length + 1,
       isActive: true,
     });
     setIsModalOpen(true);
@@ -125,7 +125,7 @@ const BannersCMS = () => {
       if (res.success) {
         showToast(
           `Banner ${!b.isActive ? "activated" : "deactivated"}`,
-          "success"
+          "success",
         );
         fetchBanners();
       }
@@ -258,7 +258,11 @@ const BannersCMS = () => {
       <Modal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
-        title={editingBanner ? "Edit Homepage Banner Slide" : "Create Homepage Banner Slide"}
+        title={
+          editingBanner
+            ? "Edit Homepage Banner Slide"
+            : "Create Homepage Banner Slide"
+        }
         maxWidth="max-w-2xl"
       >
         <form onSubmit={handleSave} className="space-y-6">
@@ -327,9 +331,7 @@ const BannersCMS = () => {
               type="checkbox"
               id="isActiveBanner"
               checked={form.isActive}
-              onChange={(e) =>
-                setForm({ ...form, isActive: e.target.checked })
-              }
+              onChange={(e) => setForm({ ...form, isActive: e.target.checked })}
               className="w-4 h-4 rounded text-blue-600 bg-slate-800 border-slate-700"
             />
             <label
@@ -359,4 +361,3 @@ const BannersCMS = () => {
 };
 
 export default BannersCMS;
-

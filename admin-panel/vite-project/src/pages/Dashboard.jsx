@@ -112,7 +112,8 @@ const Dashboard = () => {
           </h2>
           <p className="text-xs sm:text-sm text-slate-300 max-w-xl">
             Manage institutional branding, principal messages, carousel banners,
-            faculty directories, timetables, and circulars without modifying code.
+            faculty directories, timetables, and circulars without modifying
+            code.
           </p>
         </div>
 
@@ -197,7 +198,8 @@ const Dashboard = () => {
                 {school?.principalName || "Dr. Rajesh Sharma"}
               </h4>
               <p className="text-[11px] text-blue-400 font-semibold">
-                {school?.principalDesignation || "Principal & Academic Director"}
+                {school?.principalDesignation ||
+                  "Principal & Academic Director"}
               </p>
               <p className="text-xs text-slate-300 line-clamp-3 leading-relaxed pt-1">
                 "{school?.principalMessage}"
@@ -243,4 +245,3 @@ const Dashboard = () => {
 };
 
 export default Dashboard;
-

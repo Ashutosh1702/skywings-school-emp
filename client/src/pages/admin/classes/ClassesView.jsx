@@ -82,12 +82,12 @@ const ClassesView = () => {
   return (
     <div className="space-y-6">
       {/* Action Header */}
-      <div className="flex items-center justify-between bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs">
         <div>
           <h3 className="font-bold text-slate-800 text-lg">Academic Classes & Sections</h3>
           <p className="text-xs text-slate-500">Manage grade levels and class sections</p>
         </div>
-        <Button onClick={() => setIsClassModalOpen(true)}>+ Create New Class</Button>
+        <Button className="w-full sm:w-auto" onClick={() => setIsClassModalOpen(true)}>+ Create New Class</Button>
       </div>
 
       {loading ? (

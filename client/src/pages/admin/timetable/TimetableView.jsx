@@ -104,9 +104,9 @@ const TimetableView = () => {
   return (
     <div className="space-y-6">
       {/* Top Filter Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-4 bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs">
-        <div className="flex items-center gap-3">
-          <div>
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs">
+        <div className="grid grid-cols-1 xs:grid-cols-2 sm:flex sm:flex-wrap items-center gap-3 w-full sm:w-auto">
+          <div className="w-full sm:w-auto">
             <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">
               Class
             </label>
@@ -117,7 +117,7 @@ const TimetableView = () => {
                 const cls = classes.find((c) => c._id === e.target.value);
                 setSelectedSection(cls?.sections?.[0]?._id || '');
               }}
-              className="px-3 py-1.5 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none"
+              className="w-full sm:w-auto px-3 py-1.5 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none"
             >
               {classes.map((c) => (
                 <option key={c._id} value={c._id}>
@@ -127,14 +127,14 @@ const TimetableView = () => {
             </select>
           </div>
 
-          <div>
+          <div className="w-full sm:w-auto">
             <label className="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">
               Section
             </label>
             <select
               value={selectedSection}
               onChange={(e) => setSelectedSection(e.target.value)}
-              className="px-3 py-1.5 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none"
+              className="w-full sm:w-auto px-3 py-1.5 text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none"
             >
               {currentClassObj?.sections?.map((s) => (
                 <option key={s._id} value={s._id}>
@@ -145,7 +145,7 @@ const TimetableView = () => {
           </div>
         </div>
 
-        <Button onClick={() => setIsModalOpen(true)}>+ Add Timetable Period</Button>
+        <Button className="w-full sm:w-auto" onClick={() => setIsModalOpen(true)}>+ Add Timetable Period</Button>
       </div>
 
       {/* Weekly Timetable Matrix */}
@@ -205,7 +205,7 @@ const TimetableView = () => {
         title="Schedule Period with Clash Prevention"
       >
         <form onSubmit={handleCreateSlot} className="space-y-4">
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
                 Day of Week *
@@ -241,7 +241,7 @@ const TimetableView = () => {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Input
               label="Start Time *"
               type="time"

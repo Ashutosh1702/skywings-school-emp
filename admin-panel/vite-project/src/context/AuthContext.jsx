@@ -21,7 +21,10 @@ export const AuthProvider = ({ children }) => {
       if (res.success && res.data) {
         setUser(res.data);
         localStorage.setItem("skywings_admin_user", JSON.stringify(res.data));
-        localStorage.setItem("skywings_admin_token", res.data.token || "admin-token");
+        localStorage.setItem(
+          "skywings_admin_token",
+          res.data.token || "admin-token",
+        );
         return { success: true };
       }
       return { success: false, message: res.message || "Login failed" };
@@ -52,4 +55,3 @@ export const useAuth = () => {
 };
 
 export default AuthContext;
-

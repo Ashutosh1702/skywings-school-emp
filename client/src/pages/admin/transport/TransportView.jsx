@@ -97,12 +97,12 @@ const TransportView = () => {
   return (
     <div className="space-y-6">
       {/* Top Header */}
-      <div className="flex items-center justify-between bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs">
         <div>
           <h3 className="font-bold text-slate-800 text-lg">School Fleet & Transport Logistics</h3>
           <p className="text-xs text-slate-500">Bus routes, vehicles, driver assignments, and boarding stops</p>
         </div>
-        <Button onClick={() => setIsRouteModalOpen(true)}>+ Add Bus Route</Button>
+        <Button className="w-full sm:w-auto" onClick={() => setIsRouteModalOpen(true)}>+ Add Bus Route</Button>
       </div>
 
       {loading ? (
@@ -186,7 +186,7 @@ const TransportView = () => {
             onChange={(e) => setRouteForm({ ...routeForm, routeName: e.target.value })}
             required
           />
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Input
               label="Bus Vehicle Plate *"
               placeholder="KA-01-AB-1234"
@@ -201,7 +201,7 @@ const TransportView = () => {
               onChange={(e) => setRouteForm({ ...routeForm, vehicleCapacity: Number(e.target.value) })}
             />
           </div>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Input
               label="Assigned Driver Name *"
               placeholder="Ramesh Kumar"
@@ -238,7 +238,7 @@ const TransportView = () => {
             onChange={(e) => setStopForm({ ...stopForm, stopName: e.target.value })}
             required
           />
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Input
               label="Morning Pickup Time *"
               type="time"

@@ -81,7 +81,10 @@ const GalleryCMS = () => {
   const handleSave = async (e) => {
     e.preventDefault();
     if (!form.imageUrl) {
-      showToast("Please upload or provide an image for the photo card", "error");
+      showToast(
+        "Please upload or provide an image for the photo card",
+        "error",
+      );
       return;
     }
 
@@ -123,7 +126,7 @@ const GalleryCMS = () => {
   };
 
   const filtered = items.filter(
-    (i) => categoryFilter === "All" || i.category === categoryFilter
+    (i) => categoryFilter === "All" || i.category === categoryFilter,
   );
 
   return (
@@ -138,9 +141,9 @@ const GalleryCMS = () => {
             Photo Gallery CMS
           </h2>
           <p className="text-xs text-slate-400 mt-1">
-            Upload campus life photography, athletic achievements, and laboratory
-            facilities. Photos instantly reflect on the public Gallery page and
-            homepage highlights.
+            Upload campus life photography, athletic achievements, and
+            laboratory facilities. Photos instantly reflect on the public
+            Gallery page and homepage highlights.
           </p>
         </div>
 
@@ -172,7 +175,9 @@ const GalleryCMS = () => {
       ) : filtered.length === 0 ? (
         <div className="py-20 text-center bg-slate-900 rounded-3xl border border-slate-800 p-8 space-y-3">
           <span className="text-4xl">📸</span>
-          <h3 className="font-bold text-white text-base">No Photos in this Category</h3>
+          <h3 className="font-bold text-white text-base">
+            No Photos in this Category
+          </h3>
           <p className="text-xs text-slate-400">
             Upload images for {categoryFilter} to showcase them on the public
             website.
@@ -263,9 +268,7 @@ const GalleryCMS = () => {
               </label>
               <select
                 value={form.category}
-                onChange={(e) =>
-                  setForm({ ...form, category: e.target.value })
-                }
+                onChange={(e) => setForm({ ...form, category: e.target.value })}
                 className="w-full px-3 py-2 text-xs bg-slate-800 border border-slate-700 rounded-xl text-slate-200"
               >
                 <option value="Campus">Campus Infrastructure</option>
@@ -340,4 +343,3 @@ const GalleryCMS = () => {
 };
 
 export default GalleryCMS;
-

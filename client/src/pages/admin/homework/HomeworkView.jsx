@@ -93,12 +93,12 @@ const HomeworkView = () => {
   return (
     <div className="space-y-6">
       {/* Top Header */}
-      <div className="flex items-center justify-between bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs">
         <div>
           <h3 className="font-bold text-slate-800 text-lg">Homework & Assignments</h3>
           <p className="text-xs text-slate-500">Subject assignments, instructions, and submission tracking</p>
         </div>
-        <Button onClick={() => setIsModalOpen(true)}>+ Create Homework</Button>
+        <Button className="w-full sm:w-auto" onClick={() => setIsModalOpen(true)}>+ Create Homework</Button>
       </div>
 
       {loading ? (
@@ -157,7 +157,7 @@ const HomeworkView = () => {
             required
           />
 
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
                 Class *

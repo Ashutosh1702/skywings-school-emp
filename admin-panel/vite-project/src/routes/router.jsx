@@ -1,4 +1,10 @@
-import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  useMemo,
+} from "react";
 
 // Central Router Contexts
 const RouterContext = createContext(null);
@@ -6,44 +12,44 @@ const OutletContext = createContext(null);
 const ParamsContext = createContext({});
 
 const normalizePath = (p) => {
-  if (!p) return '';
+  if (!p) return "";
   let res = p.trim();
-  if (!res.startsWith('/')) res = '/' + res;
-  res = res.replace(/\/+$/, '');
-  return res || '/';
+  if (!res.startsWith("/")) res = "/" + res;
+  res = res.replace(/\/+$/, "");
+  return res || "/";
 };
 
 export const BrowserRouter = ({ children }) => {
   const [currentPath, setCurrentPath] = useState(
-    () => normalizePath(window.location.pathname) || '/'
+    () => normalizePath(window.location.pathname) || "/",
   );
   const [historyState, setHistoryState] = useState(
-    () => window.history.state || {}
+    () => window.history.state || {},
   );
 
   useEffect(() => {
     const handlePopState = (event) => {
-      setCurrentPath(normalizePath(window.location.pathname) || '/');
+      setCurrentPath(normalizePath(window.location.pathname) || "/");
       setHistoryState(event.state || {});
     };
 
-    window.addEventListener('popstate', handlePopState);
-    return () => window.removeEventListener('popstate', handlePopState);
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
   }, []);
 
   const navigate = (to, options = {}) => {
-    if (typeof to === 'number') {
+    if (typeof to === "number") {
       window.history.go(to);
       return;
     }
 
     const { replace = false, state = {} } = options;
-    const targetPath = normalizePath(to.split('?')[0]);
+    const targetPath = normalizePath(to.split("?")[0]);
 
     if (replace) {
-      window.history.replaceState(state, '', to);
+      window.history.replaceState(state, "", to);
     } else {
-      window.history.pushState(state, '', to);
+      window.history.pushState(state, "", to);
     }
 
     setCurrentPath(targetPath);
@@ -53,8 +59,8 @@ export const BrowserRouter = ({ children }) => {
   const location = useMemo(() => {
     return {
       pathname: currentPath,
-      search: window.location.search || '',
-      hash: window.location.hash || '',
+      search: window.location.search || "",
+      hash: window.location.hash || "",
       state: historyState,
     };
   }, [currentPath, historyState]);
@@ -71,8 +77,8 @@ export const useLocation = () => {
   if (!ctx) {
     return {
       pathname: normalizePath(window.location.pathname),
-      search: window.location.search || '',
-      hash: window.location.hash || '',
+      search: window.location.search || "",
+      hash: window.location.hash || "",
       state: {},
     };
   }
@@ -100,7 +106,7 @@ export const useSearchParams = () => {
 
   const searchParams = useMemo(
     () => new URLSearchParams(location.search),
-    [location.search]
+    [location.search],
   );
 
   const setSearchParams = (newParams) => {
@@ -111,12 +117,19 @@ export const useSearchParams = () => {
   return [searchParams, setSearchParams];
 };
 
-export const Link = ({ to, children, className = '', onClick, ...props }) => {
+export const Link = ({ to, children, className = "", onClick, ...props }) => {
   const navigate = useNavigate();
 
   const handleClick = (e) => {
     if (onClick) onClick(e);
-    if (!e.defaultPrevented && e.button === 0 && !e.metaKey && !e.altKey && !e.ctrlKey && !e.shiftKey) {
+    if (
+      !e.defaultPrevented &&
+      e.button === 0 &&
+      !e.metaKey &&
+      !e.altKey &&
+      !e.ctrlKey &&
+      !e.shiftKey
+    ) {
       e.preventDefault();
       navigate(to);
     }
@@ -129,17 +142,24 @@ export const Link = ({ to, children, className = '', onClick, ...props }) => {
   );
 };
 
-export const NavLink = ({ to, children, className, onClick, end = false, ...props }) => {
+export const NavLink = ({
+  to,
+  children,
+  className,
+  onClick,
+  end = false,
+  ...props
+}) => {
   const location = useLocation();
   const current = normalizePath(location.pathname).toLowerCase();
   const target = normalizePath(to).toLowerCase();
 
   const isActive = end
     ? current === target
-    : current === target || (target !== '/' && current.startsWith(target));
+    : current === target || (target !== "/" && current.startsWith(target));
 
   const resolvedClass =
-    typeof className === 'function' ? className({ isActive }) : className || '';
+    typeof className === "function" ? className({ isActive }) : className || "";
 
   return (
     <Link to={to} className={resolvedClass} onClick={onClick} {...props}>
@@ -169,28 +189,28 @@ export const Route = () => null;
 // Route matching and rendering engine supporting arbitrary nesting, pathless layouts, and outlets
 export const Routes = ({ children }) => {
   const location = useLocation();
-  const currentPath = normalizePath(location.pathname) || '/';
+  const currentPath = normalizePath(location.pathname) || "/";
 
   const routesArray = React.Children.toArray(children);
 
   let notFoundElement = null;
 
-  const matchNode = (routeNode, parentPath = '') => {
+  const matchNode = (routeNode, parentPath = "") => {
     if (!React.isValidElement(routeNode)) return null;
 
     const { path, element, index, children: nestedChildren } = routeNode.props;
 
     // Check catch-all
-    if (path === '*') {
+    if (path === "*") {
       notFoundElement = element;
       return null;
     }
 
-    const isPathless = typeof path !== 'string';
+    const isPathless = typeof path !== "string";
 
     let fullPath = parentPath;
     if (!isPathless) {
-      if (path.startsWith('/')) {
+      if (path.startsWith("/")) {
         fullPath = normalizePath(path);
       } else {
         fullPath = normalizePath(`${parentPath}/${path}`);
@@ -199,7 +219,7 @@ export const Routes = ({ children }) => {
 
     // Index route matching
     if (index) {
-      const targetPath = normalizePath(parentPath) || '/';
+      const targetPath = normalizePath(parentPath) || "/";
       if (currentPath === targetPath) {
         return { element, matched: true };
       }
@@ -217,9 +237,12 @@ export const Routes = ({ children }) => {
         isCandidate = true;
       } else {
         const normFullPath = normalizePath(fullPath);
-        if (normFullPath === '/') {
+        if (normFullPath === "/") {
           isCandidate = true;
-        } else if (currentPath === normFullPath || currentPath.startsWith(normFullPath + '/')) {
+        } else if (
+          currentPath === normFullPath ||
+          currentPath.startsWith(normFullPath + "/")
+        ) {
           isCandidate = true;
         }
       }

@@ -1,8 +1,8 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useCallback, useRef } from "react";
 
 /**
  * useApiQuery - Dynamic React Hook for Axios GET API queries
- * 
+ *
  * Provides:
  * - data: Extracted response from MongoDB / Express via Axios
  * - loading: Initial and query loading states
@@ -59,7 +59,7 @@ export const useApiQuery = (queryFn, dependencies = [], options = {}) => {
       }
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [...dependencies]
+    [...dependencies],
   );
 
   useEffect(() => {
@@ -84,4 +84,3 @@ export const useApiQuery = (queryFn, dependencies = [], options = {}) => {
 };
 
 export default useApiQuery;
-

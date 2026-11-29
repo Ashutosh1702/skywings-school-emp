@@ -1,11 +1,11 @@
-import React, { useState, useEffect } from 'react';
-import api from '../../../services/api';
-import { useToast } from '../../../context/ToastContext';
-import Button from '../../../components/ui/Button';
-import Input from '../../../components/ui/Input';
-import Badge from '../../../components/ui/Badge';
-import Modal from '../../../components/ui/Modal';
-import LoadingSpinner from '../../../components/ui/LoadingSpinner';
+import React, { useState, useEffect } from "react";
+import api from "../../../services/api";
+import { useToast } from "../../../context/ToastContext";
+import Button from "../../../components/ui/Button";
+import Input from "../../../components/ui/Input";
+import Badge from "../../../components/ui/Badge";
+import Modal from "../../../components/ui/Modal";
+import LoadingSpinner from "../../../components/ui/LoadingSpinner";
 
 const AnnouncementsView = () => {
   const { showToast } = useToast();
@@ -15,10 +15,10 @@ const AnnouncementsView = () => {
   const [submitting, setSubmitting] = useState(false);
 
   const [form, setForm] = useState({
-    title: '',
-    message: '',
-    targetAudience: 'all',
-    priority: 'normal',
+    title: "",
+    message: "",
+    targetAudience: "all",
+    priority: "normal",
   });
 
   const fetchAnnouncements = async () => {
@@ -29,7 +29,7 @@ const AnnouncementsView = () => {
         setAnnouncements(res.data);
       }
     } catch (err) {
-      showToast('Error loading announcements: ' + err.message, 'error');
+      showToast("Error loading announcements: " + err.message, "error");
     } finally {
       setLoading(false);
     }
@@ -49,13 +49,18 @@ const AnnouncementsView = () => {
       });
 
       if (res.success) {
-        showToast('Announcement broadcasted to portals!', 'success');
+        showToast("Announcement broadcasted to portals!", "success");
         setIsModalOpen(false);
-        setForm({ title: '', message: '', targetAudience: 'all', priority: 'normal' });
+        setForm({
+          title: "",
+          message: "",
+          targetAudience: "all",
+          priority: "normal",
+        });
         fetchAnnouncements();
       }
     } catch (err) {
-      showToast(err.message, 'error');
+      showToast(err.message, "error");
     } finally {
       setSubmitting(false);
     }
@@ -64,12 +69,21 @@ const AnnouncementsView = () => {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs">
         <div>
-          <h3 className="font-bold text-slate-800 text-lg">School Announcements & Notices</h3>
-          <p className="text-xs text-slate-500">Broadcast administrative notices and circulars</p>
+          <h3 className="font-bold text-slate-800 text-lg">
+            School Announcements & Notices
+          </h3>
+          <p className="text-xs text-slate-500">
+            Broadcast administrative notices and circulars
+          </p>
         </div>
-        <Button onClick={() => setIsModalOpen(true)}>+ New Announcement</Button>
+        <Button
+          className="w-full sm:w-auto"
+          onClick={() => setIsModalOpen(true)}
+        >
+          + New Announcement
+        </Button>
       </div>
 
       {loading ? (
@@ -87,25 +101,37 @@ const AnnouncementsView = () => {
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <Badge status={a.priority || (a.isUrgent ? 'urgent' : 'normal')}>
-                    {(a.priority || (a.isUrgent ? 'urgent' : 'normal'))?.toUpperCase()}
+                  <Badge
+                    status={a.priority || (a.isUrgent ? "urgent" : "normal")}
+                  >
+                    {(
+                      a.priority || (a.isUrgent ? "urgent" : "normal")
+                    )?.toUpperCase()}
                   </Badge>
-                  <h4 className="font-bold text-slate-900 text-base">{a.title}</h4>
+                  <h4 className="font-bold text-slate-900 text-base">
+                    {a.title}
+                  </h4>
                 </div>
                 <span className="text-xs text-slate-400">
-                  {new Date(a.createdAt || a.publishDate || Date.now()).toLocaleString()}
+                  {new Date(
+                    a.createdAt || a.publishDate || Date.now(),
+                  ).toLocaleString()}
                 </span>
               </div>
 
-              <p className="text-sm text-slate-600 leading-relaxed">{a.message || a.content}</p>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                {a.message || a.content}
+              </p>
 
-              <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-xs text-slate-400">
-                <span>Published by: {a.author?.name || 'School Administration'}</span>
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs text-slate-400">
+                <span>
+                  Published by: {a.author?.name || "School Administration"}
+                </span>
                 <span className="capitalize">
-                  Audience:{' '}
+                  Audience:{" "}
                   {Array.isArray(a.targetAudience)
-                    ? a.targetAudience.join(', ')
-                    : (a.targetAudience || 'All')}
+                    ? a.targetAudience.join(", ")
+                    : a.targetAudience || "All"}
                 </span>
               </div>
             </div>
@@ -141,14 +167,16 @@ const AnnouncementsView = () => {
             ></textarea>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1.5">
                 Target Audience *
               </label>
               <select
                 value={form.targetAudience}
-                onChange={(e) => setForm({ ...form, targetAudience: e.target.value })}
+                onChange={(e) =>
+                  setForm({ ...form, targetAudience: e.target.value })
+                }
                 className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none"
               >
                 <option value="all">Everyone (All)</option>
@@ -175,7 +203,11 @@ const AnnouncementsView = () => {
           </div>
 
           <div className="flex justify-end gap-3 pt-4 border-t">
-            <Button type="button" variant="outline" onClick={() => setIsModalOpen(false)}>
+            <Button
+              type="button"
+              variant="outline"
+              onClick={() => setIsModalOpen(false)}
+            >
               Cancel
             </Button>
             <Button type="submit" isLoading={submitting}>
@@ -189,4 +221,3 @@ const AnnouncementsView = () => {
 };
 
 export default AnnouncementsView;
-

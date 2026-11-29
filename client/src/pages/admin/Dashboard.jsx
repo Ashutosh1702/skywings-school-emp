@@ -201,7 +201,7 @@ const Dashboard = () => {
   if (user?.role === 'teacher') {
     return (
       <div className="space-y-6">
-        <div className="bg-emerald-600 text-white rounded-xl p-6 shadow-xs flex justify-between items-center">
+        <div className="bg-emerald-600 text-white rounded-xl p-4 sm:p-6 shadow-xs flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
           <div>
             <h2 className="text-xl font-bold">Welcome, {user.name}</h2>
             <p className="text-emerald-100 text-sm mt-1">
@@ -216,7 +216,7 @@ const Dashboard = () => {
             <div className="space-y-2">
               {data?.todayTimetable?.length > 0 ? (
                 data.todayTimetable.map((slot) => (
-                  <div key={slot._id} className="p-3 border rounded-lg flex items-center justify-between">
+                  <div key={slot._id} className="p-3 border rounded-lg flex flex-wrap items-center justify-between gap-2">
                     <div>
                       <p className="font-semibold text-slate-800 text-sm">
                         Period {slot.periodNumber}: {slot.subject?.name}
@@ -261,7 +261,7 @@ const Dashboard = () => {
   if (user?.role === 'parent') {
     return (
       <div className="space-y-6">
-        <div className="bg-purple-700 text-white rounded-xl p-6 shadow-xs flex justify-between items-center">
+        <div className="bg-purple-700 text-white rounded-xl p-4 sm:p-6 shadow-xs flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
           <div>
             <h2 className="text-xl font-bold">Welcome, {user.name}</h2>
             <p className="text-purple-100 text-sm mt-1">Parent & Guardian Portal</p>

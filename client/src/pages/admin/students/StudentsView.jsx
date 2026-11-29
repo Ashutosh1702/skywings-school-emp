@@ -472,7 +472,7 @@ const StudentsView = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-2 p-3 bg-white border rounded-lg">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 p-3 bg-white border rounded-lg">
               <div>
                 <span className="text-slate-400 block font-medium">Class & Section:</span>
                 <span className="font-bold text-slate-800">
@@ -531,7 +531,7 @@ const StudentsView = () => {
         title="Edit Student Information"
       >
         <form onSubmit={handleUpdateStudent} className="space-y-4">
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Input
               label="First Name *"
               value={editForm.firstName}
@@ -545,7 +545,7 @@ const StudentsView = () => {
               required
             />
           </div>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Input
               label="Contact Phone"
               value={editForm.phone}

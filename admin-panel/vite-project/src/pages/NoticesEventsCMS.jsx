@@ -143,10 +143,10 @@ const NoticesEventsCMS = () => {
   };
 
   const noticesList = items.filter(
-    (i) => i.category === "notice" || i.category === "circular" || !i.category
+    (i) => i.category === "notice" || i.category === "circular" || !i.category,
   );
   const eventsList = items.filter(
-    (i) => i.category === "event" || i.category === "calendar"
+    (i) => i.category === "event" || i.category === "calendar",
   );
 
   return (
@@ -280,9 +280,7 @@ const NoticesEventsCMS = () => {
                       : "Date"}
                   </span>
                   <span className="text-lg font-black leading-none">
-                    {ev.eventDate
-                      ? new Date(ev.eventDate).getDate()
-                      : "—"}
+                    {ev.eventDate ? new Date(ev.eventDate).getDate() : "—"}
                   </span>
                 </div>
 
@@ -363,7 +361,9 @@ const NoticesEventsCMS = () => {
       <Modal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
-        title={editingItem ? "Edit Circular or Event" : "Publish Notice or Event"}
+        title={
+          editingItem ? "Edit Circular or Event" : "Publish Notice or Event"
+        }
       >
         <form onSubmit={handleSaveNotice} className="space-y-4">
           <Input
@@ -381,9 +381,7 @@ const NoticesEventsCMS = () => {
               </label>
               <select
                 value={form.category}
-                onChange={(e) =>
-                  setForm({ ...form, category: e.target.value })
-                }
+                onChange={(e) => setForm({ ...form, category: e.target.value })}
                 className="w-full px-3 py-2 text-xs bg-slate-800 border border-slate-700 rounded-xl text-slate-200"
               >
                 <option value="notice">Official Notice</option>
@@ -399,9 +397,7 @@ const NoticesEventsCMS = () => {
               </label>
               <select
                 value={form.priority}
-                onChange={(e) =>
-                  setForm({ ...form, priority: e.target.value })
-                }
+                onChange={(e) => setForm({ ...form, priority: e.target.value })}
                 className="w-full px-3 py-2 text-xs bg-slate-800 border border-slate-700 rounded-xl text-slate-200"
               >
                 <option value="normal">Normal</option>
@@ -424,9 +420,7 @@ const NoticesEventsCMS = () => {
               <Input
                 label="Event Location / Venue"
                 value={form.location}
-                onChange={(e) =>
-                  setForm({ ...form, location: e.target.value })
-                }
+                onChange={(e) => setForm({ ...form, location: e.target.value })}
                 placeholder="Auditorium / Sports Complex"
               />
             </div>
@@ -533,4 +527,3 @@ const NoticesEventsCMS = () => {
 };
 
 export default NoticesEventsCMS;
-
