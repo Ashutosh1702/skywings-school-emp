@@ -9,7 +9,6 @@ const AdminLayout = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [schoolName, setSchoolName] = useState("SkyWings School");
   const [schoolLogo, setSchoolLogo] = useState("");
-  const [isApiOnline, setIsApiOnline] = useState(true);
 
   useEffect(() => {
     api.getSchoolProfile().then((res) => {
@@ -18,12 +17,6 @@ const AdminLayout = () => {
         if (res.data.logo) setSchoolLogo(res.data.logo);
       }
     });
-
-    // Check API health
-    fetch("http://localhost:5000/api/health")
-      .then((r) => r.json())
-      .then(() => setIsApiOnline(true))
-      .catch(() => setIsApiOnline(false));
   }, []);
 
   const handleLogout = () => {
@@ -67,25 +60,6 @@ const AdminLayout = () => {
             <p className="text-[10px] font-semibold text-blue-400 uppercase tracking-wider">
               CMS Admin Control Center
             </p>
-          </div>
-        </div>
-
-        {/* Backend Connectivity Status Pill */}
-        <div className="px-6 py-3 border-b border-slate-800/80 bg-slate-950/40">
-          <div className="flex items-center justify-between text-[11px]">
-            <span className="text-slate-400 font-medium">Database API:</span>
-            <span
-              className={`flex items-center gap-1.5 font-bold ${
-                isApiOnline ? "text-emerald-400" : "text-amber-400"
-              }`}
-            >
-              <span
-                className={`w-2 h-2 rounded-full ${
-                  isApiOnline ? "bg-emerald-500 animate-pulse" : "bg-amber-500"
-                }`}
-              ></span>
-              {isApiOnline ? "Live MongoDB" : "Standalone Sync"}
-            </span>
           </div>
         </div>
 
@@ -134,7 +108,7 @@ const AdminLayout = () => {
               Logout
             </button>
           </div>
-        </div>
+        </div>   
       </aside>
 
       {/* Main Content Area */}
